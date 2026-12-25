@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eadfe0">
+<title>Little things about you — a letter for Sam</title>
+<style>
+:root{--bg:#eadfe0;--paper:#fffaf1;--ink:#51434b;--accent:#b87982;--sub:#846c73;--font:'Trebuchet MS',sans-serif;}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.18),transparent 40%),var(--bg);color:var(--sub);font-family:var(--font);display:grid;place-items:center;padding:24px;overflow-x:hidden}
+.wrap{width:min(680px,100%);text-align:center}
+.kicker{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-bottom:18px}
+h1{font-size:clamp(27px,6vw,46px);font-weight:500;line-height:1.12;margin:0 0 10px;color:var(--paper)}
+.sub{font-size:14px;opacity:.8;margin:0 0 28px}
+.envelope-area{perspective:1000px;margin:0 auto 22px;width:min(420px,100%);height:260px;display:grid;place-items:center}
+.envelope{position:relative;width:100%;height:230px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));padding:0}
+.env-body{position:absolute;inset:30px 0 0;background:var(--paper);border-radius:7px;overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:3}
+.env-body:before{left:0;border-width:0 210px 145px 0;border-color:transparent transparent color-mix(in srgb,var(--accent) 24%,var(--paper)) transparent}
+.env-body:after{right:0;border-width:145px 210px 0 0;border-color:color-mix(in srgb,var(--accent) 18%,var(--paper)) transparent transparent transparent}
+.flap{position:absolute;left:0;top:30px;width:100%;height:145px;background:color-mix(in srgb,var(--accent) 32%,var(--paper));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:5}
+.seal{position:absolute;z-index:7;left:50%;top:122px;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--paper);font-size:20px;box-shadow:0 3px 10px #0003;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope:focus-visible{outline:3px solid var(--paper);outline-offset:8px;border-radius:8px}
+.open-hint{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.9}
+.letter{display:none;background:var(--paper);color:var(--ink);text-align:left;padding:clamp(24px,6vw,48px);border-radius:5px;box-shadow:0 18px 55px #0003;position:relative;margin:10px auto 0;animation:rise .8s ease both}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);pointer-events:none}
+.letter.show{display:block}
+.letter .date{font:600 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.letter h2{font-size:clamp(24px,5vw,34px);font-weight:500;margin:0 0 20px;line-height:1.15}
+.letter p{font-size:clamp(16px,2.6vw,18px);line-height:1.85;margin:0 0 1em;white-space:normal}
+.sign{margin-top:26px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-style:italic;color:var(--accent)}
+footer{font:11px system-ui,sans-serif;opacity:.65;margin-top:24px;letter-spacing:.04em}
+.hidden{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">A little something for Sam · ✿ little things worth keeping ✿</div>
+  <h1>Little things about you</h1>
+  <p class="sub">A note left here especially for you.</p>
+  <div class="envelope-area" id="envelopeArea">
+    <button class="envelope" id="envelope" aria-label="Open your letter">
+      <span class="env-body"></span><span class="flap"></span><span class="seal">✦</span>
+    </button>
+  </div>
+  <div class="open-hint" id="hint">Tap the envelope to open</div>
+  <article class="letter" id="letter">
+    <div class="date">29 dec · for Sam</div>
+    <h2>Little things about you</h2>
+    <p>Mhm so we&#x27;ll talk about your little habits. The way you laugh when you say something silly and hilarious, the way you talk about the people you love, for me it will always be &quot;neha mjhe ksi se baat nai krni&quot; when you cry I felt like I have to protect you and keep you safe and this was the moment I realized oh she is so precious as a human. I have seen how you care for others and also how you judge but you look so adorable.</p>
+    <div class="sign">With love,<br>Neha</div>
+  </article>
+  <footer>✿ little things worth keeping ✿</footer>
+</main>
+<script>
+const env=document.getElementById('envelope');
+env.addEventListener('click',()=>{
+  env.classList.add('open');
+  document.getElementById('hint').classList.add('hidden');
+  setTimeout(()=>{
+    document.getElementById('letter').classList.add('show');
+    document.getElementById('envelopeArea').style.display='none';
+    document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});
+  },550);
+});
+</script>
+</body>
+</html>
